@@ -194,7 +194,7 @@ The current schema being used for the database is `sbnd_calib_dev_new`.
 
 | Variable Name | Type | Description | Unit |
 | ------------- | ---- | ----------- | ---- |
-| channel (feb_mac5_address) | integer | Hardware address of physical readout board | N/A |
+| feb_mac5_address (channel) | integer | Hardware address of physical readout board | N/A |
 | type | integer | 0 Bern / 1 MINOS | N/A |
 | t0_timing_offset_cable_length | real | Cable delay for T0 clock reset delivery | ns |
 | t0_timing_offset_calibrated | real | Calibrated 'other' delays for T0 clock reset delivery | ns |
@@ -206,18 +206,17 @@ Note the types of different numbering schemes are enumerated in this spreadsheet
 ### crt_channel_calibration
 - Folder description: This folder contains CRT calibration information at a single channel level
 - Channel number: Online channel ID (100 * MAC5 + Channel #) N.B. this is different to the offline channel ID (32 * GDML ID + Channel #)
-- Number of rows: 4544 (4480 Bern, 64 MINOS)
+- Number of rows: 4540 (4480 Bern, 60 MINOS)
 - URL with current values in Production Database:
 
 | Variable Name | Type | Description | Unit |
 | ------------- | ---- | ----------- | ---- |
-| channel | integer | Online channel ID | N/A |
 | feb_mac5_address | integer | Hardware address of physical readout board | N/A |
 | type | integer | 0 Bern / 1 MINOS | N/A |
 | raw_channel_number | integer | Board readout channel 0 - 31 | N/A |
 | status | integer | Channel status (good, bad, quiet etc) | N/A |
 | pedestal | integer | Value of baseline in absence of signal | ADC |
-| gainfactor | real | Electronics amplification amount | PE/ADC |
+| gain | real | Electronics amplification amount | PE/ADC |
 
 Note the types of different numbering schemes are enumerated in this spreadsheet: https://docs.google.com/spreadsheets/d/1ReXP3Q2DuU-mO_vaQXZWj1h8NVdt6r13sBigYDvihXo/edit?usp=sharing
 The enumeration for the channel status is defined in this header file: https://github.com/SBNSoftware/sbnobj/blob/develop/sbnobj/SBND/CRT/CRTEnums.hh#L48-L54
