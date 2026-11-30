@@ -146,7 +146,7 @@ Make sure that this spack instance has a local binary build cache, and populate 
 $ spack cd -e
 $ spack localbuildcache --key &lt;key&gt; --local --not-bc --with-build-dependencies
 </pre>
-The key name `&lt;key&gt;` is the name assigned when the key was created.  The name of an installed key can be discovered using command `spack gpg list`.
+The key name should match the name assigned when the key was created.  The name of an installed key can be discovered using command `spack gpg list`.
 
 ### Upload Local Binary Cache to Cache Server <a name="server"/>
 
