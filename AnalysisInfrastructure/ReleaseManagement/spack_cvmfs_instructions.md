@@ -146,7 +146,7 @@ Make sure that this spack instance has a local binary build cache, and populate 
 $ spack cd -e
 $ spack localbuildcache --key &lt;key&gt; --local --not-bc --with-build-dependencies
 </pre>
-The key name `<key>` is the name assigned when the key was created.  The name of an installed key can be discovered using command `spack gpg list`.
+The key name `&lt;key&gt;` is the name assigned when the key was created.  The name of an installed key can be discovered using command `spack gpg list`.
 
 ### Upload Local Binary Cache to Cache Server <a name="server"/>
 
@@ -161,10 +161,10 @@ $ logout
 
 ### Install the Environment in CVMFS <a name="cvmfs"/>
 
-Copy the concretized environment configuration `spack.lock` from the newly built environment to the cvmfs server.
+Copy the concretized environment configuration files `spack.yaml` and `spack.lock` from the newly built environment to the cvmfs server.
 <pre>
 $ spack cd -e
-$ scp spack.lock cvmfssbn@oasiscfs.fnal.gov:
+$ scp spack.yaml spack.lock cvmfssbn@oasiscfs.fnal.gov:
 </pre>
 
 Log in to the cvmfs server and open a transaction.
@@ -179,15 +179,16 @@ $ source /cvmfs/larsoft.opensciencegrid.org/spack-fnal-v1.1.1/setup-env.sh
 $ spack subspack /cvmfs/sbn.opensciencegrid.org/spack-sbn-v1.1.1
 </pre>
 
-Create a new environment using the uploaded `spack.lock`.  Use the same name as your working spack instance.
+Create a new environment using the uploaded `spack.yaml`, and activate it.  Use the same name as your working spack instance.
 <pre>
 $ source /cvmfs/sbn.opensciencegrid.org/spack-sbn-v1.1.1/setup-env.sh
-$ spack env create &lt;environment&gt; spack.lock
+$ spack env create &lt;environment&gt; spack.yaml
 $ spack env activate &lt;environment&gt;
 </pre>
 
-The environment should already be concretized.  Verify that the concretized environment is as expected.
+Copy the environment concretization file `spack.lock` into the newly created environment.  Verify that the concretized environment looks reasonable.
 <pre>
+$ cp spack.lock $SPACK_ENV
 $ spack find -lc
 </pre>
 
