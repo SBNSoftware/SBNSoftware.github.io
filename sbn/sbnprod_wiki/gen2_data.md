@@ -24,11 +24,8 @@ toc_title: Gen 2 Data
 <summary><h3 style="display:inline">Run 1 Analysis Development Sample (Fix + Rolling)</h3></summary>
 <br>
 
-<ul>
-  <li><strong>calibntuples:</strong> <code>data_MCP2025C_Fall25-Run1_BNB_Dev_bnblight_v10_14_02_histreco2_sbnd</code></li>
-</ul>
-
-<h4>Run 1 Rolling Analysis Development Sample</h4>
+<details style="margin-bottom: 1.5rem;">
+<summary><h4 style="display:inline">Run 1 Rolling Analysis Development Sample</h4></summary>
 
 <blockquote>
 <strong>Documentation:</strong> Check DocDB 44638 for the specific run list used in the Rolling Sample.<br>
@@ -46,7 +43,10 @@ toc_title: Gen 2 Data
   </tbody>
 </table>
 
-<h4>Run 1 Fixed Analysis Development Sample</h4>
+</details>
+
+<details style="margin-bottom: 1.5rem;">
+<summary><h4 style="display:inline">Run 1 Fixed Analysis Development Sample</h4></summary>
 
 <blockquote>
 <strong>Documentation:</strong> Check DocDB 44638 for the specific run list used in the Fixed Development Sample.<br>
@@ -63,6 +63,22 @@ toc_title: Gen 2 Data
     <tr><td><strong>flatcaf</strong></td><td>v10_14_02</td><td><code>data_SBND2026A_SBND2026A_gen2_run1_BNBLight_Data_FixedDev_Respin_v10_14_02_04_flatcaf_sbnd</code></td></tr>
   </tbody>
 </table>
+
+</details>
+
+<details style="margin-bottom: 1.5rem;">
+<summary><h4 style="display:inline">Run 1 Rolling + Fixed Analysis Development Sample</h4></summary>
+
+<table>
+  <thead>
+    <tr><th>Stage</th><th>Code Version</th><th>Sample Definition</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>calib</strong></td><td>v10_14_02</td><td><code>data_MCP2025C_Fall25-Run1_BNB_Dev_bnblight_v10_14_02_histreco2_sbnd</code></td></tr>
+  </tbody>
+</table>
+
+</details>
 
 </details>
 
