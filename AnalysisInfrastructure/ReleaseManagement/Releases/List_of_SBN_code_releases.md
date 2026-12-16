@@ -5,6 +5,8 @@ List of SBNCode (`sbncode`) Releases
   
 | Version        |      Notes                                  |      Detailed Notes                          
 |----------------|---------------------------------------------|------------------------------------------------------------------------------------
+| v11_02_01      | Integration release                         | [Release Notes](https://github.com/SBNSoftware/sbncode/releases/tag/v11_02_01)
+| v11_02_00      | Integration release                         | [Release Notes](https://github.com/SBNSoftware/sbncode/releases/tag/v11_02_00)
 | v11_01_00      | Integration release                         | [Release Notes](https://github.com/SBNSoftware/sbncode/releases/tag/v11_01_00)
 | v10_14_02_11   | SBND gen2 production release                | [Release Notes](https://github.com/SBNSoftware/sbncode/releases/tag/v10_14_02_11)
 | v11_00_00      | Integration release                         | [Release Notes](https://github.com/SBNSoftware/sbncode/releases/tag/v11_00_00)
