@@ -7,11 +7,11 @@ toc: true
 
 # SBND Calibration Database
 
-Author: Marina Reggiani-Guzzo, PDRA at University of Edinburgh, mguzzo@ed.ac.uk
+Original author: Marina Reggiani-Guzzo, PDRA at University of Edinburgh, mguzzo@ed.ac.uk (at original time of writing)
 
 Current Database manager: Lucy Kotsiopoulou, PhD student at University of Edinburgh, l.kotsiopoulou@sms.ed.ac.uk
 
-Last update: 20th February 2024
+Last update: 22nd December 2026
 
 Hi there, this document contains all the information you need to know about the SBND calibration database. Please contact the author if you find any wrong/outdated information on this page.
 
@@ -75,6 +75,29 @@ The current schema being used for the database is `sbnd_calib_dev_new`.
 
 
 [\* More information on DocDB 35489 (slide 13).]: #
+
+
+
+### tpc_yz_dqdx_correction
+- Folder description: ???
+- Channel number: unique ID for each voxel (bin)
+- Number of rows: 
+
+
+| Variable Name | Type | Description | Unit |
+| ------------- | ---- | ----------- | ---- |
+| channel | integer | unique ID for each voxel (bin) in increasing order from 0 to 500 cm on the y axis and then -200 to 200 cm on the z axis. TLDR, read it from left to right and from bottom to top when you are looking at the 2D YZ Map | N/A |
+| merged_run_idx | integer | index for merge runs | N/A |
+| first_run_of_merged | integer | first run of the merged runs | N/A |
+| last_run_of_merged | integer | last run of the merged runs | N/A |
+| etau_sce_spatial_east | real | East TPC electron lifetime after spatial SCE correction | ms |
+| etau_sce_spatial_east_p_1sig | real | plus one sigma error of East TPC electron lifetime after spatial SCE correction | ms |
+| etau_sce_spatial_east_m_1sig | real | mimus one sigma error of East TPC electron lifetime after spatial SCE correction | ms |
+| etau_sce_spatial_west | real | West TPC electron lifetime after spatial SCE correction | ms |
+| etau_sce_spatial_west_p_1sig | real | plus one sigma error of	West TPC electron lifetime after spatial SCE correction | ms |
+| etau_sce_spatial_west_m_1sig | real | minus one sigma error of West TPC electron lifetime after spatial SCE correction | ms |
+
+
 
 
 ### tpc_elifetime
