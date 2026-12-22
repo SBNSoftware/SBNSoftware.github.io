@@ -9,22 +9,23 @@ toc: true
 
 Original author: Marina Reggiani-Guzzo, PDRA at University of Edinburgh, mguzzo@ed.ac.uk (at original time of writing)
 
-Current Database manager: Lucy Kotsiopoulou, PhD student at University of Edinburgh, l.kotsiopoulou@sms.ed.ac.uk
+Current database manager: Lucy Kotsiopoulou, PhD student at University of Edinburgh, l.kotsiopoulou@sms.ed.ac.uk
 
 Last update: 22nd December 2026
 
-Hi there, this document contains all the information you need to know about the SBND calibration database. Please contact the author if you find any wrong/outdated information on this page.
+---
 
-**General comments**
-- This page is under construction, this message will be removed when the displayed information is definite!
-- If you are working on the SBND calibration, please check if the information for your calibration is listed below, otherwise please update [SBND Calibration Database Spreadsheet](https://docs.google.com/spreadsheets/d/1xbAhb6WnmxbwKxFc-4nnInjHdH8A50S6Zgh0mfZrSF4/edit#gid=217643219)
+Hi there! Welcome to the documentataion page of the current status of the SBND Calibration Database! Please contact the current database manager if you find any wrong or outdated information on this page.
+
+Currently only the database manager can make changes to the online database, create new tables and download the .db file to be added into sbndcode later by the Calibration Conveners. **If you need to make a change to any of the tables currently on the database or add a new table please first consult the instructions in the first presentation below (SBN-doc-42768) and then contact the current database manager to discuss implementing the change.**
+
+**Information about the database can be found in these presentations on the SBND docdb:**
+- "Calibration update: status and quick guidelines": Lucy Kotsiopoulou, 7th August 2025 (SBN-doc-42768)
+- "SBND Calibration Database (update)": Alejandro Sánchez Castillo & Marina Reggiani-Guzzo & Moon Jung, 6th March 2025 (SBN-doc-40231)
+- "Creating and populating a database": Marina Reggiani-Guzzo, 19th August 2024 (SBN-doc-37559)
+- "SBND Calibration Database": Marina Reggiani-Guzzo, 2nd February 2024 (SBN-doc-34811)
 
 
-**Further information about the database can be found in these presentations on the SBND docdb:**
-- Calibration update: status and quick guidelines, Lucy Kotsiopoulou, 7.8.2025 (SBN-doc-42768)
-- SBND Calibration Database (update), Alejandro Sánchez Castillo & Marina Reggiani-Guzzo & Moon Jung, 6.3.2025 (SBN-doc-40231)
-- Creating and populating a database, Marina Reggiani-Guzzo, 19.8.2024 (SBN-doc-37559)
-- SBND Calibration Database, Marina Reggiani-Guzzo, 2.2.2024 (SBN-doc-34811)
 
 
 
@@ -32,22 +33,36 @@ Hi there, this document contains all the information you need to know about the 
 
 There are two databases for SBND: **development database** and **production database**. The "development database" is an intermediate stage used to validate the values that will later on be uploaded to the "production database", which is the one accessed by analyser modules and simulations. That means that, every time the database needs to be updated (whether it is a value changing, or including/removing variables) it will be implemented in the "development database" first. The change should be validated by the person requesting the change, and once confirmed that everything looks ok, the changes will be pushed to the "production database".
 
-# Folders
+The current database being used in SBND is called `sbnteststand`; within it, there are approx. 10 schemas. The current schema being used for SBND calibration is `sbnd_calib_dev_new`, which currently contains 5 "folders", of 4 tables each. 
 
-Each database is a set of multiple folders. Each folder contain the following 4 tables:
-- **table_data**: contains information about channel number and all the desired columns
-  - **__iov_id**: automatically created. integer representing the number of uploads was done, starting from 1, it matches with iov_id in table_tag_iovs
-  - **channel**: automatically created. 
-  - **variables**: list of variables included manually by us (find the list of these variables below)
-- **table_iovs**: contains information about the moment when the table was filled via the bin/write_data.py script
-  - **iov_id**: integer representing the number of uploads was done, starting from 1
-  - **begin_time**: automatically filled when a table it uploaded to the database (format: YYYY-MM-DD HH:MM:SS)
-  - **active**: boolean variable indicating if table is active (flag=t) or deactive (flag=f) in the database
-- **table_tags**: contains a description of the uploaded data, automatically filled via the bin/tag_data.py script
-  - **tag**: tag chosen by the user to refer to this entry, usually vXrY (eg. v1r1, v1r2)
-  - **created**: format YYYY-MM-DD HH:MM:SS
-  - **comments**: analougos to “commit” on GitHub, contains a brief description of the content in current version
-- **table_tag_iovs**: contains information linking the tag variable in table_tags to the iov_id one in table_iovs
+
+# Folder sub-structure in the database 
+
+Each schema contains multiple folders, grouped together by a common "folder name". As an example, when creating a new `pds_calibration` table, the following 4 tables are actually created, preceded by the "folder name", in this case "pds_calibration". So, when requesting a new table to be added to the database, 4 will actually be created connected to the common theme and name of that table. When an existing folder (and consequently, all 4 tables associated with it) needs to be updated with modifications, there is no need for the original one to be deleted; instead, a new "version" of the folder is added on underneath the original one. These different "versions" are tracked by some of the tables in the folder. Each "folder name", therefore, is associated with the following 4 tables:
+
+**pds_calibration_data**: contains the actual values of the data and information
+Variables in the table:
+- **__iov_id**: Integer starting from 1, representing the index of each time the folder has been updated. Matches with the homonymus `iov_id` in the `pds_calibration_iovs` table. Automatically and always created.
+- **channel**: Always the first column in this table, sometimes representing a physical value. Values are not necessarily consecutive or starting with 0, but cannot be the same number twice. Automatically and always created. 
+- **Other variables**: These are the rest of the columns for the data in the table (see list of current databases below for examples). These can be as many as needed, of different variable types and need to be requested.
+  
+**pds_calibration_iovs:** contains information about the time and date of each update to the folder
+Variables in the table:
+- **iov_id**: See homonymous variable in the above table.
+- **begin_time**: Upload time and date for every folder update (format: YYYY-MM-DD HH:MM:SS). Automatically and always created.
+- **active**: Boolean variable indicating if an instance of the folder is active (flag=t) or or not (flag=f). Only the "versions" that are actcive can actually be accessed. The deactivated versions will still be present but used for out-of-date data.
+  
+**pds_calibration_tags**: contains information about each "tagged" version of the folder; analogous to cutting a tag or commiting on GitHub. Once all the updates to the folder have been finalised and the right instances of the folder have been set to "active", this version of the folder can been frozen as a tag, with a label to refer to it.
+Variables in the table:
+- **tag**: tag label chosen by the user to refer to this entry, usually vXrY (eg. v1r1, v1r2)
+- **created**: automatic date and time of tag (format: YYYY-MM-DD HH:MM:SS)
+- **comments**: a brief description of the content of the table or the reason for creating a new version (e.g. bug found and fixed)
+  
+**pds_calibration_tag_iovs**: contains information linking the tag variable in table_tags to the iov_id one in table_iovs
+Variables in the table:
+- **`tag`**: tag label chosen by the user to refer to this entry, usually vXrY (eg. v1r1, v1r2) - matches with `tag` variable in `pds_calibration_tags` table
+- **`iov_id`**: the `iov_id`s that were flagged as active when the version was tagged. One row for each `iov_id` that was active during tagging.
+
 
 
 ## Current folders on the database
