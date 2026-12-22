@@ -81,22 +81,21 @@ The current schema being used for the database is `sbnd_calib_dev_new`.
 ### tpc_yz_dqdx_correction
 - Folder description: ???
 - Channel number: unique ID for each voxel (bin)
-- Number of rows: 
+- Number of rows: 48000?
 
 
 | Variable Name | Type | Description | Unit |
 | ------------- | ---- | ----------- | ---- |
-| channel | integer | unique ID for each voxel (bin) in increasing order from 0 to 500 cm on the y axis and then -200 to 200 cm on the z axis. TLDR, read it from left to right and from bottom to top when you are looking at the 2D YZ Map | N/A |
-| merged_run_idx | integer | index for merge runs | N/A |
-| first_run_of_merged | integer | first run of the merged runs | N/A |
-| last_run_of_merged | integer | last run of the merged runs | N/A |
-| etau_sce_spatial_east | real | East TPC electron lifetime after spatial SCE correction | ms |
-| etau_sce_spatial_east_p_1sig | real | plus one sigma error of East TPC electron lifetime after spatial SCE correction | ms |
-| etau_sce_spatial_east_m_1sig | real | mimus one sigma error of East TPC electron lifetime after spatial SCE correction | ms |
-| etau_sce_spatial_west | real | West TPC electron lifetime after spatial SCE correction | ms |
-| etau_sce_spatial_west_p_1sig | real | plus one sigma error of	West TPC electron lifetime after spatial SCE correction | ms |
-| etau_sce_spatial_west_m_1sig | real | minus one sigma error of West TPC electron lifetime after spatial SCE correction | ms |
-
+| channel | integer | unique ID for each voxel (bin) in increasing order from 0 to 500 cm on the y axis and then -200 to 200 cm on the z axis. TLDR, read it from left to right and from bottom to top when you are looking at the 2D YZ Map | ??? |
+| tpc | text | E = East, W = West | ??? |
+| plane | integer | 0 = U (Outer Induction Plane), 1 = V (Inner Induction Plane, 2 = Y (Collection Plane) | ??? |
+| ybin | integer | bins in the y axis, 0–79 | ??? |
+| zbin | integer | bins in the z axis, 0–99 | ??? |
+| ylow | real | y-coordinate of the bottom edge of the y bin | cm |
+| yhigh | real | y-coordinate of the top edge of the y bin | cm |
+| zlow | real | z-coordinate of the left edge of the z bin | cm |
+| zhigh | real | z-coordinate of the right edge of the z bin | cm |
+| yzcorr | real | factor that the associated bin needs to have its dQ/dx corrected by. Multiply dQ/dx by this | ??? |
 
 
 
