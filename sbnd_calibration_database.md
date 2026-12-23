@@ -38,28 +38,27 @@ The current database being used in SBND is called `sbnteststand`; within it, the
 
 ## Folder and table structure in the database 
 
-Each schema contains multiple folders, grouped together by a common "folder name". When creating a new table, the following 4 tables are actually created, preceded by the "folder name": `<folder_name>_data`, `<folder_name>_iovs`, `<folder_name>_tags`, `<folder_name>_tag_iovs`. For example, for the `pds_calibration` table, these will be the 4 tables: `pds_calibration_data`, `pds_calibration_iovs`, `pds_calibration_tags`, `pds_calibration_tag_iovs`. watermelon So, when requesting a new table to be added to the database, 4 will actually be created connected to the common theme and name of that table. When an existing folder (and consequently, all 4 tables associated with it) needs to be updated with modifications, there is no need for the original one to be deleted; instead, a new "version" of the folder is added on underneath the original one. These different "versions" are tracked by some of the tables in the folder. Each "folder name", therefore, is associated with the following 4 tables:
+Each schema contains multiple folders, grouped together by a common "folder name". When creating a new table, the following 4 tables are actually created, preceded by the "folder name": `<folder_name>_data`, `<folder_name>_iovs`, `<folder_name>_tags`, `<folder_name>_tag_iovs`. For example, for the `pds_calibration` folder name, these will be the 4 tables: `pds_calibration_data`, `pds_calibration_iovs`, `pds_calibration_tags`, `pds_calibration_tag_iovs`. So, when requesting a new table to be added to the database, 4 will actually be created connected to the common theme and name of that folder name. The folder name, e.g. "pds_calibration" is also sometimes called "the database table" for that name (even though there are 4 in total associated with this title). When an existing folder (and consequently, all 4 tables associated with it) needs to be updated with modifications, there is no need for the original one to be deleted; instead, a new "version" of the folder is added on underneath the original one. These different "versions" are tracked by some of the tables in the folder. Each "folder name", therefore, is associated with the following 4 tables:
 
-watermelon add geeral names for tables below:
-**`pds_calibration_data`:** contains the actual values of the data and information
+**`<folder_name>_data`:** contains the actual values of the data and information
 Variables in the table:
 - **`__iov_id`**: Integer starting from 1, representing the index of each time the folder has been updated. Matches with the homonymus `iov_id` in the `pds_calibration_iovs` table. Automatically and always created.
 - **`channel`**: Always the first column in this table, sometimes representing a physical value. Values are not necessarily consecutive or starting with 0, but cannot be the same number twice. Automatically and always created. 
 - **`Other variables`**: These are the rest of the columns for the data in the table (see list of current databases below for examples). These can be as many as needed, of different variable types and need to be requested.
   
-**`pds_calibration_iovs`:** contains information about the time and date of each update to the folder
+**`<folder_name>_iovs`:** contains information about the time and date of each update to the folder
 Variables in the table:
 - **`iov_id`**: See homonymous variable in the above table.
 - **`begin_time`**: Upload time and date for every folder update (format: YYYY-MM-DD HH:MM:SS). Automatically and always created.
 - **`active`**: Boolean variable indicating if an instance of the folder is active (flag=t) or or not (flag=f). Only the "versions" that are actcive can actually be accessed. The deactivated versions will still be present but used for out-of-date data.
   
-**`pds_calibration_tags`**: contains information about each "tagged" version of the folder; analogous to cutting a tag or commiting on GitHub. Once all the updates to the folder have been finalised and the right instances of the folder have been set to "active", this version of the folder can been frozen as a tag, with a label to refer to it.
+**`<folder_name>_tags`**: contains information about each "tagged" version of the folder; analogous to cutting a tag or commiting on GitHub. Once all the updates to the folder have been finalised and the right instances of the folder have been set to "active", this version of the folder can been frozen as a tag, with a label to refer to it.
 Variables in the table:
 - **`tag`**: tag label chosen by the user to refer to this entry, usually vXrY (eg. v1r1, v1r2)
 - **`created`**: automatic date and time of tag (format: YYYY-MM-DD HH:MM:SS)
 - **`comments`**: a brief description of the content of the table or the reason for creating a new version (e.g. bug found and fixed)
   
-**`pds_calibration_tag_iovs`**: contains information linking the tag variable in table_tags to the iov_id one in table_iovs
+**`<folder_name>_tag_iovs`**: contains information linking the tag variable in table_tags to the iov_id one in table_iovs
 Variables in the table:
 - **`tag`**: tag label chosen by the user to refer to this entry, usually vXrY (eg. v1r1, v1r2) - matches with `tag` variable in `pds_calibration_tags` table
 - **`iov_id`**: the `iov_id`s that were flagged as active when the version was tagged. One row for each `iov_id` that was active during tagging.
