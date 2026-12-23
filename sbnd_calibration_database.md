@@ -11,11 +11,11 @@ Original author: Marina Reggiani-Guzzo, PDRA at University of Edinburgh, mguzzo@
 
 Current database manager: Lucy Kotsiopoulou, PhD student at University of Edinburgh, l.kotsiopoulou@sms.ed.ac.uk
 
-Last update: 22nd December 2026
+Last update: 23rd December 2026
 
 ---
 
-Hi there! Welcome to the documentataion page of the current status of the SBND Calibration Database! Please contact the current database manager if you find any wrong or outdated information on this page.
+Hi there! Welcome to the documentation page of the current status of the SBND Calibration Database! Please contact the current database manager if you find any wrong or outdated information on this page.
 
 Currently only the database manager can make changes to the online database, create new tables and download the .db file to be added into sbndcode later by the Calibration Conveners. **If you need to make a change to any of the tables currently on the database or add a new table please first consult the instructions in the first presentation below (SBN-doc-42768) and then contact the current database manager to discuss implementing the change.**
 
